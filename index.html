@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayoplay Streams</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- ScrollReveal Library -->
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Стиль для canvas, чтобы он был на заднем фоне */
+        #sparkle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* Анимация пульсирующего свечения для текста */
+        @keyframes pulse-glow {
+            0%, 100% {
+                text-shadow: 0 0 5px rgba(239, 68, 68, 0.5), 0 0 10px rgba(239, 68, 68, 0.5);
+            }
+            50% {
+                text-shadow: 0 0 10px rgba(239, 68, 68, 1), 0 0 20px rgba(239, 68, 68, 1);
+            }
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        /* Эффект свечения для карточек и кнопок при наведении */
+        .hover-glow:hover {
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.7);
+        }
+    </style>
+</head>
+<body class="bg-black text-white">
+    <!-- Фон с анимированными искрами -->
+    <canvas id="sparkle-canvas"></canvas>
+
+    <!-- Header Section -->
+    <header class="bg-gray-950 shadow-lg fixed w-full z-50 transition-colors duration-300">
+        <div class="container mx-auto flex justify-between items-center py-4 px-6">
+            <a href="#" class="text-2xl font-bold text-red-500 hover:text-red-400 transition-colors duration-300 pulse-glow">Ayoplay</a>
+            <nav>
+                <ul class="flex space-x-6">
+                    <li><a href="#about" class="text-white hover:text-red-500 transition-colors duration-300">Обо мне</a></li>
+                    <li><a href="#gear" class="text-white hover:text-red-500 transition-colors duration-300">Оборудование</a></li>
+                    <li><a href="#plans" class="text-white hover:text-red-500 transition-colors duration-300">Планы</a></li>
+                    <li><a href="#contact" class="text-white hover:text-red-500 transition-colors duration-300">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="pt-24">
+        <!-- Hero Section -->
+        <section id="hero" class="bg-transparent h-screen flex flex-col justify-center items-center text-center px-4">
+            <h1 class="text-6xl md:text-8xl font-bold text-red-500 mb-4 animate-fade-in pulse-glow">Привет, я Ayoplay</h1>
+            <p class="text-xl md:text-2xl text-white animate-slide-up delay-300">Стример, продюсер и мейкер с невероятной атмосферой.</p>
+        </section>
+
+        <!-- About Me Section -->
+        <section id="about" class="container mx-auto py-20 px-6 reveal-section">
+            <div class="bg-gray-950 p-8 rounded-xl shadow-lg border border-red-500 transform hover:scale-105 transition-transform duration-300 hover-glow">
+                <h2 class="text-4xl font-bold text-red-500 mb-6 pulse-glow">Обо мне</h2>
+                <p class="text-lg text-gray-300">
+                    Привет! Меня зовут Дима. На моем канале ты найдешь прохождение самых новых и не очень игр в прекрасной ламповой атмосфере. Так же, я занимаюсь продвижением стримеров и контентмейкеров на YouTube и Twitch, используя самые современные методы, знания и технологии, которые гарантируют наилучший результат и создание узнаваемого бренда.
+                </p>
+            </div>
+        </section>
+
+        <!-- Gear Section -->
+        <section id="gear" class="container mx-auto py-20 px-6 reveal-section">
+            <div class="bg-gray-950 p-8 rounded-xl shadow-lg border border-red-500 transform hover:scale-105 transition-transform duration-300 hover-glow">
+                <h2 class="text-4xl font-bold text-red-500 mb-6 pulse-glow">Мое оборудование</h2>
+                <div class="space-y-8">
+                    <div>
+                        <h3 class="text-2xl font-bold text-red-400 mb-4 pulse-glow">Основные компоненты</h3>
+                        <ul class="list-disc list-inside text-lg text-gray-300 space-y-2">
+                            <li>Процессор: AMD Ryzen 9 5950X</li>
+                            <li>Видеокарта: NVIDIA GeForce RTX 4080</li>
+                            <li>ОЗУ: G-Skill 64GB</li>
+                            <li>Материнская плата: ASRock Phantom Gaming X</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-red-400 mb-4 pulse-glow">Периферия</h3>
+                        <ul class="list-disc list-inside text-lg text-gray-300 space-y-2">
+                            <li>Наушники: Logitech G-PRO</li>
+                            <li>Микрофон: Neumann U87AI</li>
+                            <li>Предусилитель: Avalon 737 SP</li>
+                            <li>Мышка: Logitech G-Pro Wireless</li>
+                            <li>Клавиатура: Lunacy</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Plans Section -->
+        <section id="plans" class="container mx-auto py-20 px-6 reveal-section">
+            <div class="bg-gray-950 p-8 rounded-xl shadow-lg border border-red-500 transform hover:scale-105 transition-transform duration-300 hover-glow">
+                <h2 class="text-4xl font-bold text-red-500 mb-6 pulse-glow">Планы по играм</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-gray-900 p-6 rounded-lg shadow-md hover:bg-gray-600 transition-colors duration-300">
+                        <h3 class="text-2xl font-bold text-red-400 mb-2 pulse-glow">Cronos: The New Dawn</h3>
+                        <p class="text-gray-400">09.09.2025</p>
+                    </div>
+                    <div class="bg-gray-900 p-6 rounded-lg shadow-md hover:bg-gray-600 transition-colors duration-300">
+                        <h3 class="text-2xl font-bold text-red-400 mb-2 pulse-glow">No, Im Not Human</h3>
+                        <p class="text-gray-400">15.09.2025</p>
+                    </div>
+                    <div class="bg-gray-900 p-6 rounded-lg shadow-md hover:bg-gray-600 transition-colors duration-300">
+                        <h3 class="text-2xl font-bold text-red-400 mb-2 pulse-glow">Dying Light: The Beast</h3>
+                        <p class="text-gray-400">19.09.2025</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="container mx-auto py-20 px-6 reveal-section">
+            <div class="bg-gray-950 p-8 rounded-xl shadow-lg border border-red-500 transform hover:scale-105 transition-transform duration-300 hover-glow">
+                <h2 class="text-4xl font-bold text-red-500 mb-6 pulse-glow">Контакты</h2>
+                <ul class="flex flex-wrap gap-6 justify-center">
+                    <li><a href="https://www.youtube.com/@AyoplayTV" target="_blank" class="bg-red-500 text-white py-3 px-6 rounded-lg shadow-md hover:bg-red-400 transition-colors duration-300 hover-glow">YouTube</a></li>
+                    <li><a href="https://t.me/ayoplaychannel" target="_blank" class="bg-red-500 text-white py-3 px-6 rounded-lg shadow-md hover:bg-red-400 transition-colors duration-300 hover-glow">Telegram</a></li>
+                    <li><a href="mailto:ayoplaygame@gmail.com" class="bg-red-500 text-white py-3 px-6 rounded-lg shadow-md hover:bg-red-400 transition-colors duration-300 hover-glow">Email</a></li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 text-center py-6">
+        <p class="text-gray-500">&copy; 2025 Ayoplay. Все права защищены.</p>
+    </footer>
+
+    <script>
+        // Инициализация ScrollReveal
+        ScrollReveal().reveal('.reveal-section', {
+            delay: 200,
+            distance: '50px',
+            origin: 'bottom',
+            interval: 100,
+            cleanup: true
+        });
+
+        // Дополнительные анимации для заголовков и текста на главной
+        ScrollReveal().reveal('.animate-fade-in', {
+            delay: 500,
+            duration: 1000,
+            opacity: 0,
+            cleanup: true
+        });
+
+        ScrollReveal().reveal('.animate-slide-up', {
+            delay: 800,
+            duration: 1000,
+            distance: '20px',
+            origin: 'bottom',
+            opacity: 0,
+            cleanup: true
+        });
+        
+        // --- Анимация искр на canvas ---
+        const canvas = document.getElementById('sparkle-canvas');
+        const ctx = canvas.getContext('2d');
+        const particles = [];
+        let mouse = { x: null, y: null };
+        const particleCount = 200;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.size = Math.random() * 2 + 1;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5;
+                this.color = color;
+                this.opacity = 1;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.size > 0.1) this.size -= 0.03;
+                if (this.opacity > 0) this.opacity -= 0.01;
+            }
+
+            draw() {
+                ctx.fillStyle = `rgba(${this.color}, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function handleParticles() {
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+
+                if (particles[i].size <= 0.2 || particles[i].opacity <= 0.05) {
+                    particles.splice(i, 1);
+                    i--;
+                }
+            }
+        }
+
+        function createSparks() {
+            const numSparks = Math.floor(Math.random() * 3) + 1;
+            for (let i = 0; i < numSparks; i++) {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height;
+                const color = Math.random() > 0.5 ? '255, 255, 255' : '239, 68, 68'; // Белый или красный
+                particles.push(new Particle(x, y, color));
+            }
+        }
+
+        function animate() {
+            // Очистка canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            handleParticles();
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('load', () => {
+            resizeCanvas();
+            animate();
+            // Генерируем искры с интервалом
+            setInterval(createSparks, 100);
+        });
+
+        window.addEventListener('resize', resizeCanvas);
+        
+        // Добавляем искры при движении мыши для интерактивности
+        window.addEventListener('mousemove', (e) => {
+            for (let i = 0; i < 5; i++) {
+                const color = Math.random() > 0.5 ? '255, 255, 255' : '239, 68, 68';
+                particles.push(new Particle(e.x, e.y, color));
+            }
+        });
+    </script>
+</body>
+</html>
